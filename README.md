@@ -19,7 +19,7 @@ A one-page website in seven languages for **Sunela**, a Polish fruit and vegetab
 
 ![Products, why Sunela, how we work and the inquiry form](docs/desktop-sections.jpg)
 
-<p align="center"><img src="docs/mobile.jpg" width="720" alt="The site on a phone: first screen, products and the inquiry form"></p>
+![The site on a phone: start, products, how we work and the inquiry form](docs/mobile.jpg)
 
 ## Seven languages from one page
 
