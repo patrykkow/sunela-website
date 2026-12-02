@@ -1,0 +1,50 @@
+# Sunela: settings for the hosting server (Apache or LiteSpeed, as on cyber_Folks)
+
+# our own "page not found"
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # one address for everyone: https://sunela.pl (www and plain http are sent there)
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://sunela.pl%{REQUEST_URI} [L,R=301,NE]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://sunela.pl%{REQUEST_URI} [L,R=301,NE]
+
+  # pages of the old Wix site: the gastro shop now lives at sunelagastro.pl, the rest goes to the home page
+  RewriteRule ^(shop(-[0-9]+)?|product-page/.*|store-products.*)/?$ https://sunelagastro.pl/ [L,R=301,NC]
+  RewriteRule ^about-3/?$ /#dlaczego [L,R=301,NE]
+  RewriteRule ^(sunela|general-7|blog|members|member-profiles.*)/?$ / [L,R=301,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# smaller text files on the way to the browser
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript image/svg+xml
+</IfModule>
+
+# browser cache: pages always fresh, fonts for a year, photos and films for 30 days
+# (when replacing a photo or film, give the new file a new name so returning visitors see it at once)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
