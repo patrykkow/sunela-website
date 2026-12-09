@@ -65,3 +65,8 @@ I ran the project for Sunela. I set the direction, made the design decisions wit
 - The animation modules in `sunela/assets/moments/` come from [taste-skill](https://github.com/Leonxlnx/taste-skill) by Leonxlnx, under the MIT license (see `LICENSE` in that folder).
 - Font: [Nunito](https://github.com/googlefonts/nunito) by the Nunito Project Authors, SIL Open Font License 1.1.
 - Photos, the film, texts and the Sunela brand belong to SUNELA Sp. z o.o. This repository is a portfolio piece published with the company's permission. It has no open-source license, so its content may not be reused.
+
+## Author
+
+Patryk Kowalczyk, Graphic Designer and Web & AI Developer, Wrocław.
+[LinkedIn](https://www.linkedin.com/in/patryk-kowalczyk-it/) · [Behance](https://www.behance.net/patrykdesign) · [GitHub](https://github.com/patrykkow)
